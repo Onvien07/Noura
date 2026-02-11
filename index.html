@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Une Histoire d'Amour Romantique</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="assets/musique.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Control Toggle -->
+    <button id="musicToggle" class="music-control" title="Couper/Activer le son">
+        <span class="icon">🎵</span>
+    </button>
+
+    <main id="main-container">
+
+        <!-- Page 1: Introduction -->
+        <section id="page1" class="page active">
+            <div class="vignette"></div>
+            <div class="content">
+                <h1 class="fade-in-text">En ce jour de la fête des amoureux,</h1>
+                <p class="fade-in-text delay-1">je veux te dire ces mots qui sortent tout droit du profond de mon cœur
+                    🫠</p>
+                <button id="btnEnter" class="btn-romantic fade-in-text delay-2">Entrer dans notre histoire ❤️</button>
+            </div>
+        </section>
+
+        <!-- Page 2: Immersive Gallery -->
+        <section id="page2" class="page">
+            <div class="gallery-container">
+                <!-- Slides will be injected or defined here -->
+                <div class="slide active" style="background-image: url('assets/photo1.jpg');"
+                    aria-label="Premier Regard">
+                    <div class="slide-overlay">
+                        <p class="slide-text">Ton amour est mon phare dans la nuit... ❤️</p>
+                    </div>
+                </div>
+                <div class="slide" style="background-image: url('assets/photo2.jpg');" aria-label="Complices">
+                    <div class="slide-overlay">
+                        <p class="slide-text">Un trésor précieux qui m'illumine la vie... ❤️</p>
+                    </div>
+                </div>
+                <div class="slide" style="background-image: url('assets/photo3.jpg');" aria-label="Nos Mains">
+                    <div class="slide-overlay">
+                        <p class="slide-text">Dans tes bras, je trouve ma paix... ❤️</p>
+                    </div>
+                </div>
+                <div class="slide" style="background-image: url('assets/photo_finale.jpg');" aria-label="Notre Futur">
+                    <div class="slide-overlay">
+                        <p class="slide-text">Un bonheur pur qui ne s'éteint jamais. ❤️</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-nav">
+                <button id="prevSlide" class="nav-btn">❮</button>
+                <button id="nextSlide" class="nav-btn">❯</button>
+            </div>
+        </section>
+
+        <!-- Page 4: Small Photos Grid -->
+        <section id="page4" class="page">
+            <div class="vignette"></div>
+            <div class="content">
+                <h2 class="fade-in-text">Nos Petits Souvenirs ❤️</h2>
+                <div class="photo-grid">
+                    <div class="grid-item" style="background-image: url('assets/photo1.jpg');"></div>
+                    <div class="grid-item" style="background-image: url('assets/photo2.jpg');"></div>
+                    <div class="grid-item" style="background-image: url('assets/photo3.jpg');"></div>
+                    <div class="grid-item" style="background-image: url('assets/photo_finale.jpg');"></div>
+                </div>
+                <button id="btnFinal" class="btn-romantic fade-in-text">Notre Promesse ❤️</button>
+            </div>
+        </section>
+
+        <!-- Page 3: Final Emotional -->
+        <section id="page3" class="page">
+            <div class="vignette"></div>
+            <div class="final-bg" style="background-image: url('assets/photo_finale.jpg');" aria-label="Photo Finale">
+            </div>
+
+            <div class="final-content">
+                <div class="heart-container">
+                    <div class="sparkling-heart">❤️</div>
+                </div>
+
+                <div class="love-message-container">
+                    <div class="love-card glass">
+                        <p class="love-text poem">Ton amour est mon phare dans la nuit,<br>
+                            Un trésor précieux qui m'illumine la vie.<br>
+                            Dans tes bras, je trouve ma paix,<br>
+                            Un bonheur pur qui ne s'éteint jamais.</p>
+                        <hr class="heart-divider">
+                        <p class="love-text">Merci d'être toi, merci d'être mien.</p>
+                    </div>
+                </div>
+
+                <footer class="footer-note">
+                    <p>Joyeuse Saint-Valentin, mon amour. ✨</p>
+                </footer>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,307 @@
+:root {
+    --color-primary: #8b0000;
+    --color-secondary: #ff4d4d;
+    --color-accent: #ffc0cb;
+    --color-white: #ffffff;
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Montserrat', sans-serif;
+    --font-hand: 'Dancing Script', cursive;
+    --transition-slow: 1.5s ease;
+    --transition-med: 0.5s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    color: var(--color-white);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-slow), visibility var(--transition-slow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    background-color: #0b0000;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+}
+
+.vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 20%, rgba(0, 0, 0, 0.7) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+#page1 {
+    background: linear-gradient(135deg, #1a0000 0%, #4d0000 100%);
+}
+
+#page1 .content {
+    z-index: 2;
+    padding: 20px;
+}
+
+h1 {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.fade-in-text {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards ease-out;
+}
+
+.delay-1 {
+    animation-delay: 1.5s;
+}
+
+.delay-2 {
+    animation-delay: 3s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.btn-romantic {
+    background: transparent;
+    border: 2px solid var(--color-accent);
+    color: var(--color-white);
+    padding: 12px 30px;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all var(--transition-med);
+    border-radius: 50px;
+    margin-top: 20px;
+}
+
+.btn-romantic:hover {
+    background: var(--color-accent);
+    color: var(--color-primary);
+    box-shadow: 0 0 20px rgba(255, 192, 203, 0.5);
+}
+
+.music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+.gallery-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 70%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: 10px solid white;
+    box-shadow: 0 0 30px rgba(255, 192, 203, 0.4);
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    background-color: #0b0000;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide-overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.slide-text {
+    font-family: var(--font-hand);
+    font-size: 1.8rem;
+    color: var(--color-accent);
+}
+
+.gallery-nav {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 40px;
+    z-index: 20;
+}
+
+.nav-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 10px;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+.grid-item {
+    width: 100%;
+    aspect-ratio: 1;
+    background-size: cover;
+    background-position: center;
+    border: 3px solid white;
+}
+
+.heart-container {
+    font-size: 5rem;
+    animation: heartPulse 1.5s infinite ease-out;
+}
+
+.sparkling-heart {
+    text-shadow: 0 0 20px #ff0000, 0 0 40px #ff4d4d, 0 0 60px #ffffff;
+    animation: sparkle 1s infinite alternate;
+}
+
+@keyframes sparkle {
+    from {
+        filter: drop-shadow(0 0 5px white);
+    }
+
+    to {
+        filter: drop-shadow(0 0 20px pink) brightness(1.2);
+    }
+}
+
+@keyframes heartPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.love-card {
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.love-text {
+    font-family: var(--font-hand);
+    font-size: 1.5rem;
+    color: var(--color-accent);
+    margin: 10px 0;
+}
+
+.poem {
+    font-style: italic;
+    color: #fff;
+}
+
+.heart-divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--color-accent), transparent);
+    margin: 15px 0;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -50px;
+    color: var(--color-accent);
+    pointer-events: none;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .slide-text {
+        font-size: 1.3rem;
+    }
+
+    .photo-grid {
+        max-width: 300px;
+    }
+}
